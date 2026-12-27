@@ -1,1 +1,8 @@
 .DS_Store
+# 원본 사진(위치정보 포함)이 실수로 올라가지 않게
+/*.jpg
+/*.jpeg
+/*.JPG
+/*.png
+/*.heic
+/*.HEIC

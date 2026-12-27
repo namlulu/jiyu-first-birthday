@@ -75,8 +75,8 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:man
 .rail::-webkit-scrollbar{display:none}
 .rail{padding-inline:7%}.look{flex:0 0 100%;scroll-snap-align:center;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
 .look b{font:400 clamp(24px,6.6vw,36px)/1.3 "Bagel Fat One",sans-serif;margin-bottom:10px}
-.arch{position:relative;width:min(76vw,400px);aspect-ratio:3/4;margin:0 auto 34px;border-radius:999px 999px 34px 34px;overflow:hidden;background:var(--a);transform:rotate(-5deg) scale(.86);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
-.arch img{position:absolute;left:var(--l,0);bottom:0;width:var(--w,100%);max-width:none;transform:translateY(16%);transition:transform .6s .08s cubic-bezier(.3,1.5,.5,1)}
+.arch{position:relative;width:min(76vw,400px);aspect-ratio:3/4;margin:0 auto 34px;border-radius:999px 999px 34px 34px;overflow:hidden;transform:rotate(-5deg) scale(.86);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
 .look.on .arch,.look.on img{transform:none}
 
 /* 돌잡이 */
@@ -94,17 +94,17 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:man
 #fate b{display:block;font:400 clamp(25px,6.8vw,38px)/1.35 "Bagel Fat One",sans-serif;color:#ffd84a}
 
 /* 흑백 */
-#family{background:#fff;text-align:center;padding-bottom:0}
-.flip{position:relative;display:block;width:min(100%,58svh,620px);aspect-ratio:2/3;margin:28px auto 0;padding:0;background:#aaa;overflow:hidden}
-.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
-.flip img.on{visibility:visible}
+#family{background:#1b1b1b;color:#fff;text-align:center;overflow:clip}
+#family .pad{padding-bottom:0}
+#family img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:82% 50%;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 .names{font:400 clamp(21px,5.8vw,32px)/1.6 "Bagel Fat One",sans-serif;margin-top:14px}
 
 /* 사진첩 */
 #album{background:var(--pink)}
-.grid{columns:2;column-gap:12px;margin-top:30px}
-.grid button{display:block;width:100%;padding:0;margin:0 0 12px;background:none;border-radius:20px;overflow:hidden;break-inside:avoid}
-.grid img{width:100%;height:auto;transition:transform .5s}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:8px;margin-top:30px}
+.grid button{aspect-ratio:1;padding:0;background:none;border-radius:16px;overflow:hidden}
+.grid .big{grid-area:span 2/span 2}.grid .r{grid-column:2/4}
+.grid img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .5s}
 @media(hover:hover){.grid button:hover img{transform:scale(1.05)}}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#231815;color:#fff}
 dialog img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:pan-y;user-select:none;-webkit-user-drag:none}
@@ -158,6 +158,7 @@ dialog svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;s
  .look b{font-size:clamp(20px,2vw,27px)}#closet .sub{display:none}
  #grab .wrap{display:grid;grid-template-columns:1.1fr 1fr;column-gap:50px;align-items:center}
  #grab h2,#grab .sub{grid-column:1/-1}#grab .kid{grid-row:3/5}.items{margin-top:20px;width:100%}
- .grid{columns:3;column-gap:18px}.grid button{margin-bottom:18px}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.grid .r{grid-area:span 2/span 2}
+ #family img{aspect-ratio:auto;max-width:1300px;margin-inline:auto;-webkit-mask-image:linear-gradient(transparent,#000 16%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-composite:intersect}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
