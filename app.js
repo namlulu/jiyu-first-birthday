@@ -91,12 +91,12 @@ const ask=()=>{if(!q){q=true;requestAnimationFrame(paint)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
 
 /* ── 옷장 ── */
-const L=[['jiyu-clap','빨간 모자에 체크 원피스','#bcdccf','짝짜꿍 하듯 두 손을 든 지유','#fff'],['jiyu-scarf','폭신한 분홍 목도리','#f6d96b','분홍 목도리를 두르고 웃는 지유','#fff6cf'],['jiyu-hat','줄무늬 고깔모자','#9cc3ee','줄무늬 고깔모자를 쓴 지유','#e4f0ff']];
+const L=[['jiyu-clap','빨간 모자에 체크 원피스','#bcdccf','짝짜꿍 하듯 두 손을 든 지유','#fff','--w:98%;--l:14%'],['jiyu-scarf','폭신한 분홍 목도리','#f6d96b','분홍 목도리를 두르고 웃는 지유','#fff6cf'],['jiyu-hat','줄무늬 고깔모자','#9cc3ee','줄무늬 고깔모자를 쓴 지유','#e4f0ff']];
 const rail=$('.rail');
-L.forEach(l=>{const d=document.createElement('div');d.className='look';d.innerHTML=`<b>${l[1]}</b><div class="arch" style="--a:${l[4]}"><img src="img/${l[0]}.webp" alt="${l[3]}" loading="lazy" draggable="false"></div>`;d.dataset.c=l[2];rail.append(d)});
-const dress=()=>{const m=rail.getBoundingClientRect(),c=m.left+m.width/2;let best,bd=1e9;$$('.look').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;best=l}});$$('.look').forEach(l=>l.classList.toggle('on',l===best));$('#closet').style.background=best.dataset.c};
-rail.addEventListener('scroll',()=>requestAnimationFrame(dress),{passive:true});dress();
-let dg=null;rail.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){dg={x:e.clientX,s:rail.scrollLeft};rail.style.scrollSnapType='none'}});
+L.forEach(l=>{const d=document.createElement('div');d.className='look';d.innerHTML=`<b>${l[1]}</b><div class="arch" style="--a:${l[4]};${l[5]||''}"><img src="img/${l[0]}.webp" alt="${l[3]}" loading="lazy" draggable="false"></div>`;d.dataset.c=l[2];rail.append(d)});
+const dress=()=>{const m=rail.getBoundingClientRect(),c=m.left+m.width/2;let best,bd=1e9;$$('.look').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;best=l}});$$('.look').forEach(l=>l.classList.toggle('on',l===best));$('#closet').style.background=rail.scrollWidth>rail.clientWidth+4?best.dataset.c:L[0][2]};
+rail.addEventListener('scroll',()=>requestAnimationFrame(dress),{passive:true});addEventListener('resize',dress);dress();
+let dg=null;rail.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&rail.scrollWidth>rail.clientWidth+4){dg={x:e.clientX,s:rail.scrollLeft};rail.style.scrollSnapType='none'}});
 addEventListener('pointermove',e=>{if(dg)rail.scrollLeft=dg.s-(e.clientX-dg.x)*1.4});
 addEventListener('pointerup',()=>{if(dg){dg=null;const on=$('.look.on');rail.scrollTo({left:on.offsetLeft-rail.offsetLeft-(rail.clientWidth-on.offsetWidth)/2,behavior:'smooth'});setTimeout(()=>rail.style.scrollSnapType='',500)}});
 

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gowun+Dodum&display=swap">
 <link rel="preload" as="image" href="img/jiyu-hanbok.webp">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>#curtain,#music{display:none!important}</style></noscript>
 </head>
@@ -34,6 +34,10 @@
   <button id="baby" aria-label="지유를 톡 건드려 보기"><img src="img/jiyu-hanbok.webp" width="1500" height="1298" alt="연보라 저고리와 노란 치마 한복을 입고 앉아 손을 내민 지유"></button>
   <div class="bot"><p>첫 생일에 초대합니다</p><p class="at"></p><span class="down"></span></div>
 </section>
+
+<section id="when" class="pad"><div class="wrap">
+  <h2></h2><p class="info"></p><div class="count" role="timer"></div><p class="cn"></p><div class="cal"></div><div class="map" hidden></div><div class="acts"></div>
+</div></section>
 
 <section id="hello" class="pad"><div class="wrap">
   <p class="big">품에 쏙 들어오던 아기가 어느새 제 힘으로 앉아 세상을 둘러봅니다.</p>
@@ -70,10 +74,6 @@
 
 <section id="album" class="pad"><div class="wrap"><h2>지유 사진첩</h2><div class="grid"></div></div></section>
 
-<section id="when" class="pad"><div class="wrap">
-  <h2></h2><p class="info"></p><div class="count" role="timer"></div><p class="cn"></p><div class="cal"></div><div class="map" hidden></div><div class="acts"></div>
-</div></section>
-
 <section id="bye" class="pad">
   <h2>그날, 지유랑 만나요</h2>
   <img src="img/jiyu-red.webp" width="1000" height="1279" loading="lazy" alt="빨간 모자와 체크 원피스를 입고 앉은 지유">
@@ -85,6 +85,6 @@
 <dialog aria-label="사진 크게 보기"><img alt=""><button id="x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button id="pv" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="nx" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
 <div id="toast" role="status"></div>
 <script src="config.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
