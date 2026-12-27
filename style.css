@@ -90,7 +90,7 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:man
 .items svg{display:block;width:58px;height:58px;margin:0 auto 6px}
 .items button[aria-pressed=true]{background:#ffd84a;transform:translateY(-6px)}
 .fly{position:fixed;z-index:30;width:58px;height:58px;pointer-events:none}
-#fate{min-height:6em;margin-top:26px}
+#fate{scroll-margin-bottom:24px;min-height:6em;margin-top:26px}
 #fate b{display:block;font:400 clamp(25px,6.8vw,38px)/1.35 "Bagel Fat One",sans-serif;color:#ffd84a}
 
 /* 흑백 */

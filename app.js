@@ -102,26 +102,29 @@ addEventListener('pointerup',()=>{if(dg){dg=null;const on=$('.look.on');rail.scr
 
 /* ── 돌잡이 ── */
 const T=[
+ ['돈','평생 넉넉한 큰 부자','<g transform="rotate(-9 30 26)"><rect x="5" y="13" width="46" height="25" rx="3" fill="#17584a"/><rect x="8" y="9" width="46" height="25" rx="3" fill="#6fb58a"/><rect x="11.500" y="12.500" width="39" height="18" rx="2" fill="none" stroke="#e4f3e8" stroke-width="1.800"/><circle cx="31" cy="21.500" r="6.500" fill="#e4f3e8"/></g><circle cx="40" cy="43" r="13" fill="#eab308"/><circle cx="40" cy="43" r="9.500" fill="none" stroke="#a87600" stroke-width="1.800"/><path d="m34.500 39 2.700 8.500L40 40l2.800 7.500 2.700-8.500M33.500 42.500h13" fill="none" stroke="#7a5500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
  ['실타래','오래오래 건강하게!','<ellipse cx="30" cy="31" rx="24" ry="15" fill="#f4e6cf"/><path d="M12 22c8 6 8 14 2 20M21 18c7 8 7 18 1 27M31 16c6 9 6 21 0 30M41 18c5 8 5 18 0 26" fill="none" stroke="#d9b98a" stroke-width="2.500"/><rect x="25" y="14" width="10" height="34" rx="4" fill="#cf1f3b"/>'],
- ['청진기','사람을 살피는 따뜻한 의사','<path d="M14 8v14a12 12 0 0 0 24 0V8M26 34v6a10 10 0 0 0 20 0v-5" fill="none" stroke="#3b6fb6" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="29" r="8" fill="#8b97a8"/><circle cx="46" cy="29" r="4" fill="#dfe5ec"/>'],
  ['판사봉','바르고 공정한 판사','<g transform="rotate(-38 30 26)"><rect x="17" y="12" width="26" height="18" rx="3" fill="#8a4b2a"/><rect x="13" y="10" width="7" height="22" rx="3" fill="#6d381d"/><rect x="40" y="10" width="7" height="22" rx="3" fill="#6d381d"/><rect x="27" y="30" width="6" height="27" rx="3" fill="#b06a3f"/></g><rect x="6" y="49" width="26" height="7" rx="3" fill="#6d381d"/>'],
+ ['청진기','사람을 살피는 따뜻한 의사','<path d="M14 8v14a12 12 0 0 0 24 0V8M26 34v6a10 10 0 0 0 20 0v-5" fill="none" stroke="#3b6fb6" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="29" r="8" fill="#8b97a8"/><circle cx="46" cy="29" r="4" fill="#dfe5ec"/>'],
  ['마이크','무대를 사로잡는 스타','<g transform="rotate(35 30 30)"><path d="M24 27h12l-3 29h-6z" fill="#231815"/><circle cx="30" cy="16" r="12" fill="#9aa3ad"/><path d="M20 11h20M18.500 17h23M26 5v22M34 5v22" stroke="#c9d0d7" stroke-width="1.800"/><rect x="21" y="25" width="18" height="6" rx="3" fill="#eab308"/></g>'],
  ['축구공','운동장을 누비는 국가대표','<circle cx="30" cy="30" r="24" fill="#fff" stroke="#231815" stroke-width="2.500"/><path d="m30 20 9 7-3.500 10.500h-11L21 27z" fill="#231815"/><path d="M30 20V7M39 27l12-4M35.500 37.500 43 48M24.500 37.500 17 48M21 27 9 23" stroke="#231815" stroke-width="2.500"/>'],
- ['붓','글과 그림에 밝은 사람','<g transform="rotate(38 30 30)"><rect x="26.500" y="0" width="7" height="34" rx="3" fill="#b06a3f"/><rect x="25" y="31" width="10" height="7" fill="#eab308"/><path d="M24 38h12c2 8-3 13-6 21-3-8-8-13-6-21z" fill="#231815"/></g>']];
+ ['붓','글과 그림에 밝은 사람','<g transform="rotate(38 30 30)"><rect x="26.500" y="0" width="7" height="34" rx="3" fill="#b06a3f"/><rect x="25" y="31" width="10" height="7" fill="#eab308"/><path d="M24 38h12c2 8-3 13-6 21-3-8-8-13-6-21z" fill="#231815"/></g>'],
+ ['노트북','세상을 바꾸는 개발자','<rect x="10" y="10" width="40" height="29" rx="4" fill="#231815"/><rect x="13.500" y="13.500" width="33" height="22" rx="1.500" fill="#9cc3ee"/><path d="m24 19.500-5.500 5 5.500 5M36 19.500l5.500 5-5.500 5M32 18l-4 13" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 42h52l-3 6.500a3 3 0 0 1-2.700 1.500H9.700A3 3 0 0 1 7 48.500z" fill="#8b97a8"/><rect x="24" y="42" width="12" height="3" rx="1.500" fill="#5f6b7a"/>'],
+ ['쌀','먹을 복이 넘치는 사람','<path d="M11 31C13 17 21 9 30 9s17 8 19 22z" fill="#fff" stroke="#d8cbb5" stroke-width="2"/><path d="m21 22 2.500-3M29 16l3-1.500M37 21l2 3M27 25l3 1.500M18 28l2-1M41 28l-1.500-2" stroke="#cdbb9b" stroke-width="2.600" stroke-linecap="round"/><path d="M6 30h48c0 12-7 19-15 21H21C13 49 6 42 6 30z" fill="#3b6fb6"/><path d="M8 36c14 4 30 4 44 0" fill="none" stroke="#fff" stroke-width="2.500"/><rect x="21" y="50" width="18" height="5" rx="2" fill="#2c5690"/>']];
 const box=$('.items'),fate=$('#fate'),kid=$('.kid');
 const tell=(i,save)=>{const[t,m]=T[i];$$('button',box).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
   const last=t.charCodeAt(t.length-1)-0xAC00,ro=last>=0&&last%28&&last%28!==8?'을':last%28===8?'을':'를';
   fate.innerHTML=`<b>${m}</b><p>${t}${ro} 골라 주셨네요. 진짜 결과는 돌잔치에서 확인하세요.</p>`;
-  if(save)try{localStorage.setItem('jiyu-pick',i)}catch{}};
+  if(save)try{localStorage.setItem('jiyu-pick-name',t)}catch{}};
 T.forEach(([t,,svg],i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',false);b.innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true">${svg}</svg>${t}`;
   b.onclick=()=>{const a=$('svg',b).getBoundingClientRect(),k=kid.getBoundingClientRect(),f=$('svg',b).cloneNode(true);
     const tx=k.left+k.width*.5-a.left-a.width/2,ty=k.top+k.height*.42-a.top-a.height/2;
-    const land=()=>{f.remove();kid.classList.remove('hop');kid.offsetWidth;kid.classList.add('hop');const r=kid.getBoundingClientRect();if(r.bottom>0)burst(r.left+r.width/2,r.top+r.height*.4,24,['#ffd84a','#f08fa1','#fff','#c7a9dd']);tell(i,true)};
+    const land=()=>{f.remove();kid.classList.remove('hop');kid.offsetWidth;kid.classList.add('hop');const r=kid.getBoundingClientRect();if(r.bottom>0)burst(r.left+r.width/2,r.top+r.height*.4,24,['#ffd84a','#f08fa1','#fff','#c7a9dd']);tell(i,true);if(fate.getBoundingClientRect().bottom>innerHeight)setTimeout(()=>fate.scrollIntoView({block:'end',behavior:calm?'auto':'smooth'}),500)};
     if(calm)return land();
     f.classList.add('fly');f.style.cssText=`left:${a.left}px;top:${a.top}px;margin:0`;document.body.append(f);
     f.animate([{transform:'none'},{transform:`translate(${tx*.5}px,${ty*.5-90}px) rotate(200deg) scale(1.5)`,offset:.5},{transform:`translate(${tx}px,${ty}px) rotate(360deg) scale(.7)`}],{duration:750,easing:'ease-in-out'}).onfinish=land};
   box.append(b)});
-try{const s=localStorage.getItem('jiyu-pick');if(s!==null&&T[s])tell(+s)}catch{}
+try{const s=T.findIndex(x=>x[0]===localStorage.getItem('jiyu-pick-name'));if(s>=0)tell(s)}catch{}
 
 /* ── 가족 ── */
 $('.names').textContent=`아빠 ${C.dad}, 엄마 ${C.mom}, 딸 ${C.baby}`;
