@@ -157,6 +157,7 @@ const cnt=$('.count',S),beat=()=>{let s=Math.max(0,Math.floor((goal-Date.now())/
  $('.cal',S).innerHTML=`<h3>${y}년 ${m+1}월</h3><div>${h}</div><p>${ev?(same(bd)&&bd.getDate()!==ev.getDate()?`빨강은 돌잔치, 노랑은 지유 생일(${bd.getDate()}일)`:'돌잔치 날'):`${bd.getDate()}일이 지유 생일이에요`}</p>`}
 if(fixed){const A=$('.acts',S),add=(t,fn)=>{const b=document.createElement(typeof fn==='string'?'a':'button');b.className='btn';b.textContent=t;if(typeof fn==='string'){b.href=fn;b.target='_blank';b.rel='noopener'}else b.onclick=fn;A.append(b)};
  const a=encodeURIComponent(E.place||E.address);
+ if(a){const m=$('.map',S);m.hidden=false;m.innerHTML=`<iframe title="${E.place} 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${a}&hl=ko&z=16&output=embed"></iframe><button aria-label="지도 움직이기"><span>눌러서 지도 움직이기</span></button>`;$('button',m).onclick=e=>e.currentTarget.remove()}
  if(a){add('카카오맵',`https://map.kakao.com/link/search/${a}`);add('네이버 지도',`https://map.naver.com/p/search/${a}`);if(E.address)add('주소 복사',()=>navigator.clipboard.writeText(E.address).then(()=>toast('주소를 복사했어요'),()=>toast('복사하지 못했어요')))}
  add('달력에 넣기',()=>{const p=n=>String(n).padStart(2,'0'),u=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),ld=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,esc=s=>s.replace(/[\\;,]/g,'\\$&');
   const e2=E.time?new Date(+goal+E.hours*36e5):new Date(goal.getFullYear(),goal.getMonth(),goal.getDate()+1);
