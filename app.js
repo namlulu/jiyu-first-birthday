@@ -63,13 +63,22 @@ const M=[
  [10,'2026-10-04','아빠가 번쩍, 하늘까지 닿겠어요','#ffd98f','#3b6fb6'],
  [11,'2026-11-21','분홍 운동화 신고 겨울 마중','#d7dbe6','#f08fa1'],
  [12,'2026-12-20','선물 상자 가득 싣고 왔어요','#f6c3c6','#eab308']];
-const pics=$('.pics'),mon=$('.mon'),cap=$('.cap'),bars=$('.bars'),sec=$('#months');
-const shots=M.map((m,i)=>{const im=new Image();im.src=`img/month-${String(m[0]).padStart(2,'0')}.webp`;im.alt=m[2];im.style.zIndex=i;im.decoding='async';pics.prepend(im);const b=document.createElement('i');b.style.setProperty('--k',m[4]);bars.append(b);return im});
-mon.style.zIndex=20;let now=-1;
-const setMonth=i=>{if(i===now)return;now=i;const m=M[i],d=day(m[1]);
-  mon.textContent=`${d.getMonth()+1}월`;mon.style.setProperty('--c',m[4]);mon.classList.remove('pop');mon.offsetWidth;mon.classList.add('pop');
-  $('b',cap).textContent=m[2];$('span',cap).textContent=`${d.getMonth()+1}월 ${d.getDate()}일, 태어난 지 ${Math.round((d-day(C.birth))/864e5)+1}일째`;sec.style.background=m[3]};
+const pics=$('.pics'),mon=$('.mon'),cap=$('.cap'),sec=$('#months'),chips=$('.chips'),pre=$('.pre'),nxt=$('.nxt');
+let now=-1,top=1;
+const shots=M.map((m,i)=>{const im=new Image();im.loading='lazy';im.decoding='async';im.alt=m[2];im.draggable=false;im.src=`img/month-${String(m[0]).padStart(2,'0')}.webp`;pics.append(im);
+  const b=document.createElement('button');b.textContent=`${m[0]}월`;b.onclick=()=>setMonth(i);chips.append(b);return im});
+const setMonth=i=>{i=(i+M.length)%M.length;if(i===now)return;const old=now,m=M[i],d=day(m[1]),im=shots[i];now=i;
+  im.style.zIndex=++top;im.style.visibility='visible';
+  if(old>=0&&!calm)im.animate([{clipPath:i>old?'inset(0 0 0 100% round 26px)':'inset(0 100% 0 0 round 26px)'},{clipPath:'inset(0 0 0 0 round 26px)'}],{duration:420,easing:'cubic-bezier(.3,.7,.2,1)'});
+  setTimeout(()=>shots.forEach((x,k)=>{if(k!==now)x.style.visibility='hidden'}),440);
+  mon.textContent=`${m[0]}월`;mon.style.setProperty('--c',m[4]);mon.classList.remove('pop');mon.offsetWidth;mon.classList.add('pop');
+  $('b',cap).textContent=m[2];$('span',cap).textContent=`${d.getMonth()+1}월 ${d.getDate()}일, 태어난 지 ${Math.round((d-day(C.birth))/864e5)+1}일째`;sec.style.background=m[3];
+  [...chips.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  pre.disabled=i===0;nxt.textContent=i===M.length-1?'처음부터':'다음'};
 setMonth(0);
+pre.onclick=()=>setMonth(now-1);nxt.onclick=()=>setMonth(now+1);
+let px=null;pics.addEventListener('pointerdown',e=>{px=e.clientX});pics.addEventListener('pointercancel',()=>px=null);
+pics.addEventListener('pointerup',e=>{if(px===null)return;const g=e.clientX-px;px=null;if(g<-40&&now<M.length-1)setMonth(now+1);else if(g>40&&now>0)setMonth(now-1)});
 
 /* ── 스크롤 한곳에서 처리 ── */
 let q=false;
@@ -77,16 +86,7 @@ const paint=()=>{q=false;const y=scrollY,vh=innerHeight;
   if(y<vh&&!calm){const k=y/vh;ji.style.transform=`translate(${-k*34}%,${k*20}%) rotate(${-k*14}deg)`;yu.style.transform=`translate(${k*34}%,${k*20}%) rotate(${k*14}deg)`;$('#baby').style.transform=`translate(-50%,${k*7}%) scale(${1+k*.13})`}
   const h=$('#hello').getBoundingClientRect();
   if(h.top<vh&&h.bottom>0){const n=Math.max(0,Math.min(1,(vh*.62-h.top)/(h.height*.72)))*words.length;words.forEach((w,i)=>w.classList.toggle('on',i<n))}
-  const r=sec.getBoundingClientRect();
-  if(r.top<vh&&r.bottom>0){
-    const t=Math.max(0,Math.min(.9999,-r.top/(r.height-vh)))*M.length;
-    shots.forEach((im,i)=>{const k=i?Math.max(0,Math.min(1,(t-i+.28)/.4)):1,out=Math.max(0,Math.min(1,t-i-.7));
-      im.style.clipPath=k>=1?'none':`inset(${(1-k)*100}% 0 0 0 round 26px)`;
-      im.style.transform=calm?'none':`rotate(${(i%2?1:-1)*(1.6+out*2)}deg) scale(${1-out*.05})`;
-      im.style.visibility=k<=0||i<Math.floor(t)-1?'hidden':'visible'});
-    [...bars.children].forEach((b,i)=>b.style.setProperty('--p',Math.max(0,Math.min(1,t-i))));
-    setMonth(Math.min(M.length-1,Math.floor(t+.08)));
-  }};
+  };
 const ask=()=>{if(!q){q=true;requestAnimationFrame(paint)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
 
