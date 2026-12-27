@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gowun+Dodum&display=swap">
 <link rel="preload" as="image" href="img/jiyu-hanbok.webp">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>#curtain,#music{display:none!important}</style></noscript>
 </head>
@@ -37,6 +37,20 @@
 
 <section id="when" class="pad"><div class="wrap">
   <h2></h2><p class="info"></p><div class="count" role="timer"></div><p class="cn"></p><div class="cal"></div><div class="map" hidden></div><div class="acts"></div>
+</div></section>
+
+<section id="rsvp" class="pad" hidden><div class="wrap">
+  <h2>오실 수 있나요?</h2><p class="sub">식사 준비를 위해 알려 주세요</p>
+  <form novalidate>
+    <label for="rn">이름</label>
+    <input id="rn" name="name" maxlength="20" autocomplete="name" enterkeyhint="done" placeholder="예: 홍길동">
+    <input name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="pick" role="group" aria-label="참석 여부"><button type="button" data-v="1" aria-pressed="false">갈게요</button><button type="button" data-v="0" aria-pressed="false">못 가요</button></div>
+    <div class="nums" hidden></div>
+    <p class="err" role="alert"></p>
+    <button class="btn go">보내기</button>
+  </form>
+  <div class="done" hidden tabindex="-1"><b></b><p></p><button type="button" class="btn">답 고치기</button></div>
 </div></section>
 
 <section id="hello" class="pad"><div class="wrap">
@@ -80,7 +94,7 @@
 <audio id="bgm" src="audio/piano.m4a" preload="none" loop></audio>
 <dialog aria-label="사진 크게 보기"><img alt=""><button id="x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button><button id="pv" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="nx" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=5"></script>
+<script src="config.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

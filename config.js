@@ -9,6 +9,12 @@ window.INVITE = {
   birth: '2026-02-23',
   firstBirthday: '2027-02-23',
 
+  // 참석 확인 (구글 시트). url 이 비어 있으면 화면에 나오지 않습니다.
+  rsvp: {
+    url: 'https://script.google.com/macros/s/AKfycbyLNd_09A-fhbVo0DriWYtronvMcRWGbboizoDRtuvMtQkGgrsUZSC0WOScBkJMTQ9n/exec',           // Apps Script 웹 앱 주소 (https://script.google.com/macros/s/…/exec)
+    until: null        // 마감일. 예: '2027-01-31' (이날까지 받음)
+  },
+
   event: {
     date: '2027-02-08',  // 예: '2027-02-20'
     time: '12:00',     // 예: '12:00'  (24시간제)

@@ -133,6 +133,30 @@ dialog svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;s
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .acts:empty{display:none}
 
+/* 참석 */
+#rsvp{background:var(--lilac);text-align:center}
+#rsvp form,#rsvp .done{max-width:420px;margin:28px auto 0;background:#fff;border-radius:28px;padding:24px 20px}
+#rsvp label{display:block;text-align:left;margin-bottom:4px}
+#rsvp input{width:100%;height:56px;border:2px solid #cdbfd8;border-radius:16px;padding:0 16px;font:inherit;font-size:18px;color:var(--ink);background:#fff}
+#rsvp input:focus{border-color:var(--ink);outline:0}
+#rsvp .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pick button{height:68px;border-radius:18px;background:#efe7f5;font:400 23px/1 "Bagel Fat One",sans-serif;transition:background .2s,transform .2s}
+.pick button:active{transform:scale(.96)}
+.pick [aria-pressed=true]{background:var(--red);color:#fff}.pick [data-v="0"][aria-pressed=true]{background:var(--ink)}
+.nums{margin-top:8px}
+.nums div{display:flex;align-items:center;gap:6px;padding:8px 0}
+.nums span{margin-right:auto}
+.nums output{width:44px;font:400 27px/1 "Bagel Fat One",sans-serif}
+.nums button{width:48px;height:48px;border-radius:50%;background:#efe7f5;font-size:26px;line-height:1;padding:0}
+.nums button:disabled{opacity:.35}
+#rsvp .err{color:#a9152e;min-height:1.75em;margin-top:6px}
+#rsvp .go{width:100%;min-height:58px;font-size:19px}#rsvp .go:disabled{opacity:.6}
+#rsvp .done b{display:block;font:400 28px/1.35 "Bagel Fat One",sans-serif;color:var(--red)}
+#rsvp .done:focus{outline:0}
+#rsvp .done .btn{margin-top:18px;background:#efe7f5;color:var(--ink)}
+#rsvp [hidden]{display:none}
+
 /* 끝 */
 #bye{background:var(--jade);text-align:center;padding-bottom:0;overflow:clip}
 #bye img{width:min(88vw,440px);margin:34px auto -7%}

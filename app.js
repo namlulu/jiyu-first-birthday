@@ -147,6 +147,38 @@ const kt=d=>`${d.getHours()===12?'낮':d.getHours()<12?'오전':'오후'} ${d.ge
 $('h2',S).textContent=fixed?`${goal.getMonth()+1}월 ${goal.getDate()}일 ${WD[goal.getDay()]}요일${E.time?` ${kt(goal)}`:''}`:'날짜와 장소는 곧 알려 드릴게요';
 const info=$('.info',S);info.style.whiteSpace='pre-line';info.textContent=fixed?[SPOT,E.address,E.note].filter(Boolean).join('\n'):`지유의 첫 생일은 ${kd(bd)}이에요.`;
 if(fixed){$('#hero .at').textContent=`${kd(goal)}${E.time?` ${kt(goal)}`:''}\n${SPOT}`;$('#bye h2').textContent=`${goal.getMonth()+1}월 ${goal.getDate()}일, 지유랑 만나요`}
+/* ── 참석 확인 (구글 시트) ── */
+if(C.rsvp&&C.rsvp.url){
+  const R=$('#rsvp'),form=$('form',R),done=$('.done',R),nm=$('#rn'),err=$('.err',R),go=$('.go',R),nums=$('.nums',R),picks=$$('.pick button',R);R.hidden=false;
+  let a={come:null,adults:1,kids:0},saved=null;
+  try{saved=JSON.parse(localStorage.getItem('jiyu-rsvp'))}catch{}
+  const keep=o=>{try{localStorage.setItem('jiyu-rsvp',JSON.stringify(o))}catch{}};
+  const id=saved&&saved.id||[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  const sync=()=>{picks.forEach(b=>b.setAttribute('aria-pressed',a.come!==null&&a.come===(b.dataset.v==='1')));nums.hidden=a.come!==true;
+    $$('div',nums).forEach(d=>{const k=d.dataset.k,lo=k==='adults'?1:0;$('output',d).textContent=a[k];const[m,p]=$$('button',d);m.disabled=a[k]<=lo;p.disabled=a[k]>=10})};
+  [['adults','어른'],['kids','아이']].forEach(([k,t])=>{const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${t}</span><button type="button" aria-label="${t} 줄이기">−</button><output aria-live="polite" aria-label="${t} 인원"></output><button type="button" aria-label="${t} 늘리기">+</button>`;
+    const[m,p]=$$('button',d);m.onclick=()=>{a[k]--;sync()};p.onclick=()=>{a[k]++;sync()};nums.append(d)});
+  picks.forEach(b=>b.onclick=()=>{a.come=b.dataset.v==='1';err.textContent='';sync()});
+  const closed=C.rsvp.until&&Date.now()>=+day(C.rsvp.until)+864e5;
+  const thank=o=>{form.hidden=true;done.hidden=false;$('b',done).textContent=o.come?'기다리고 있을게요!':'마음만 감사히 받을게요';
+    $('p',done).textContent=o.come?`${o.name} 님, 어른 ${o.adults}명${o.kids?`, 아이 ${o.kids}명`:''}으로 알고 있을게요.`:`${o.name} 님, 알려 주셔서 고맙습니다.`;$('.btn',done).hidden=!!closed};
+  if(saved&&saved.name){a={come:saved.come,adults:saved.adults||1,kids:saved.kids||0};nm.value=saved.name;thank(saved)}
+  else if(closed){form.hidden=true;done.hidden=false;$('b',done).textContent='참석 확인을 마감했어요';$('p',done).textContent='오시려면 엄마 아빠에게 직접 연락해 주세요.';$('.btn',done).hidden=true}
+  sync();
+  $('.btn',done).onclick=()=>{done.hidden=true;form.hidden=false};
+  if(!form.hidden){const w=new IntersectionObserver(e=>{if(e[0].isIntersecting){w.disconnect();fetch(C.rsvp.url).catch(()=>{})}},{rootMargin:'600px'});w.observe(R)} // 첫 전송이 느리지 않게 미리 깨움
+  form.onsubmit=async e=>{e.preventDefault();if(go.disabled)return;
+    const name=nm.value.replace(/\s+/g,' ').trim();
+    if(!name){err.textContent='이름을 적어 주세요.';nm.focus();return}
+    if(a.come===null){err.textContent='참석 여부를 골라 주세요.';return}
+    const o={id,name,come:a.come,adults:a.come?a.adults:0,kids:a.come?a.kids:0};
+    err.textContent='';go.disabled=true;go.textContent='보내는 중이에요, 잠시만요';
+    const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),40000);
+    try{const r=await fetch(C.rsvp.url,{method:'POST',body:JSON.stringify({...o,site:form.elements.site.value}),signal:stop.signal});const j=await r.json();if(!j.ok)throw 0;
+      keep(o);thank(o);done.focus({preventScroll:true});if(o.come){const q=done.getBoundingClientRect();burst(q.left+q.width/2,q.top+20,30,['#cf1f3b','#ffd84a','#fff','#f08fa1'])}
+    }catch{keep({id});err.textContent='보내지 못했어요. 잠시 뒤에 다시 눌러 주세요.'}
+    finally{clearTimeout(tm);go.disabled=false;go.textContent='보내기'}};
+}
 const cnt=$('.count',S),beat=()=>{let s=Math.max(0,Math.floor((goal-Date.now())/1000));const v=[[s/86400|0,'일'],[(s%86400)/3600|0,'시간'],[(s%3600)/60|0,'분'],[s%60,'초']];
   if(!cnt.children.length)cnt.innerHTML=v.map(x=>`<div><b></b>${x[1]}</div>`).join('');$$('b',cnt).forEach((b,i)=>b.textContent=i?String(v[i][0]).padStart(2,'0'):v[i][0]);
   $('.cn',S).textContent=s?`${fixed?'지유의 돌잔치':'지유의 첫 생일'}까지 남은 시간`:'지유야, 첫 생일 축하해!'};beat();setInterval(beat,1000);
