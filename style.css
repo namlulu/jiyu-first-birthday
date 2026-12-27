@@ -104,6 +104,7 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:man
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:8px;margin-top:30px}
 .grid button{aspect-ratio:1;padding:0;background:none;border-radius:16px;overflow:hidden}
 .grid .big{grid-area:span 2/span 2}.grid .r{grid-column:2/4}
+.grid .wide{grid-column:span 2;aspect-ratio:auto}.grid .wide img{position:absolute;inset:0;object-position:50% 64%}.grid button{position:relative}
 .grid img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .5s}
 @media(hover:hover){.grid button:hover img{transform:scale(1.05)}}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#231815;color:#fff}
@@ -182,7 +183,7 @@ dialog svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;s
  .look b{font-size:clamp(20px,2vw,27px)}#closet .sub{display:none}
  #grab .wrap{display:grid;grid-template-columns:1.1fr 1fr;column-gap:50px;align-items:center}
  #grab h2,#grab .sub{grid-column:1/-1}#grab .kid{grid-row:3/5}.items{margin-top:20px;width:100%}
- .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.grid .r{grid-area:span 2/span 2}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.grid .r{grid-area:span 2/span 2}.grid .r~.r{grid-column:5/7}
  #family img{aspect-ratio:auto;max-width:1300px;margin-inline:auto;-webkit-mask-image:linear-gradient(transparent,#000 16%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16%),linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-composite:intersect}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}

@@ -132,11 +132,11 @@ $('.names').textContent=`아빠 ${C.dad}, 엄마 ${C.mom}, 딸 ${C.baby}`;
 /* ── 사진첩 ── */
 const G=[['01','꽃병 옆에 한복을 입고 앉은 지유',1],['18','두 손을 올리고 잠든 신생아 지유'],['02','아랫니를 보이며 활짝 웃는 지유'],['20','바구니에 엎드린 지유와 토끼 인형'],['07','포토부스에서 찍은 세 식구'],['22','빨간 모자를 쓰고 두 손을 든 지유'],
  ['03','스튜디오에서 웃는 엄마 아빠와 지유'],['21','수족관 앞에서 아빠에게 안긴 지유',2],['19','토끼 모자를 쓰고 잠든 신생아 지유'],['04','한쪽 눈을 찡긋하며 웃는 지유'],['12','백일상 앞의 세 식구'],['23','분홍 목도리를 두르고 웃는 지유'],
- ['06','눈이 사라지게 웃는 지유',1],['14','엄마 품에 안긴 지유'],['05','초록 저고리 한복을 입은 지유'],['08','엄마와 지유 옆으로 얼굴을 내민 아빠'],['10','하얀 보닛을 쓴 지유와 엄마'],['24','줄무늬 고깔모자를 쓴 지유'],
- ['13','빨간 모자에 체크 원피스를 입은 지유',2],['09','곰돌이 모자를 쓰고 잠든 신생아 지유'],['11','챙 넓은 모자를 쓴 지유와 엄마'],['15','지유를 안은 아빠와 기댄 엄마'],['16','고궁에서 아빠에게 안긴 지유'],['17','지유를 안고 숲길을 걷는 엄마']];
+ ['06','눈이 사라지게 웃는 지유',1],['14','엄마 품에 안긴 지유'],['16','고궁에서 아빠에게 안긴 지유'],['08','엄마와 지유 옆으로 얼굴을 내민 아빠'],['10','하얀 보닛을 쓴 지유와 엄마'],['24','줄무늬 고깔모자를 쓴 지유'],
+ ['13','빨간 모자에 체크 원피스를 입은 지유',2],['09','곰돌이 모자를 쓰고 잠든 신생아 지유'],['11','챙 넓은 모자를 쓴 지유와 엄마'],['15','지유를 안은 아빠와 기댄 엄마'],['05','초록 저고리 한복을 입은 지유',3]];
 const dl=$('dialog'),di=$('dialog img');let gi=0;
 const show=i=>{gi=(i+G.length)%G.length;di.src=`img/album-${G[gi][0]}.webp`;di.alt=G[gi][1]};
-G.forEach((g,i)=>{const b=document.createElement('button');b.className=['','big','big r'][g[2]||0];b.innerHTML=`<img src="img/album-${g[0]}.webp" loading="lazy" alt="${g[1]}">`;b.onclick=()=>{show(i);dl.showModal()};$('.grid').append(b)});
+G.forEach((g,i)=>{const b=document.createElement('button');b.className=['','big','big r','wide'][g[2]||0];b.innerHTML=`<img src="img/album-${g[0]}.webp" loading="lazy" alt="${g[1]}">`;b.onclick=()=>{show(i);dl.showModal()};$('.grid').append(b)});
 $('#x').onclick=()=>dl.close();$('#pv').onclick=()=>show(gi-1);$('#nx').onclick=()=>show(gi+1);
 dl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(gi-1);if(e.key==='ArrowRight')show(gi+1)});
 let sx=null;di.addEventListener('pointerdown',e=>sx=e.clientX);di.addEventListener('pointerup',e=>{if(sx!==null&&Math.abs(e.clientX-sx)>45)show(gi+(e.clientX<sx?1:-1));sx=null});di.addEventListener('pointercancel',()=>sx=null);
