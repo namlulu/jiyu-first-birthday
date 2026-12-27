@@ -1,6 +1,6 @@
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const C=window.INVITE, E=C.event;
+const C=window.INVITE, E=C.event, SPOT=[E.place,E.hall].filter(Boolean).join(' ');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const HUES=['#cf1f3b','#eab308','#17584a','#ffffff','#3b6fb6','#c7a9dd','#f08fa1'];
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -112,7 +112,6 @@ const box=$('.items'),fate=$('#fate'),kid=$('.kid');
 const tell=(i,save)=>{const[t,m]=T[i];$$('button',box).forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
   const last=t.charCodeAt(t.length-1)-0xAC00,ro=last>=0&&last%28&&last%28!==8?'을':last%28===8?'을':'를';
   fate.innerHTML=`<b>${m}</b><p>${t}${ro} 골라 주셨네요. 진짜 결과는 돌잔치에서 확인하세요.</p>`;
-  const s=document.createElement('button');s.className='btn';s.textContent='내 예상 보내기';s.onclick=()=>send(`저는 지유가 돌잡이에서 ${t}${ro} 잡을 것 같아요!`);fate.append(s);
   if(save)try{localStorage.setItem('jiyu-pick',i)}catch{}};
 T.forEach(([t,,svg],i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',false);b.innerHTML=`<svg viewBox="0 0 60 60" aria-hidden="true">${svg}</svg>${t}`;
   b.onclick=()=>{const a=$('svg',b).getBoundingClientRect(),k=kid.getBoundingClientRect(),f=$('svg',b).cloneNode(true);
@@ -123,13 +122,6 @@ T.forEach(([t,,svg],i)=>{const b=document.createElement('button');b.setAttribute
     f.animate([{transform:'none'},{transform:`translate(${tx*.5}px,${ty*.5-90}px) rotate(200deg) scale(1.5)`,offset:.5},{transform:`translate(${tx}px,${ty}px) rotate(360deg) scale(.7)`}],{duration:750,easing:'ease-in-out'}).onfinish=land};
   box.append(b)});
 try{const s=localStorage.getItem('jiyu-pick');if(s!==null&&T[s])tell(+s)}catch{}
-
-/* ── 공유 ── */
-const url=location.href.split('#')[0];
-const send=async text=>{const data={title:document.title,text,url};
-  if(navigator.share){try{await navigator.share(data)}catch{}return}
-  try{await navigator.clipboard.writeText(`${text}\n${url}`);toast('복사했어요. 붙여 넣어 보내세요')}catch{toast('주소창의 링크를 복사해 주세요')}};
-$('#share').onclick=()=>send('지유의 첫돌에 초대합니다');
 
 /* ── 가족 ── */
 $('.names').textContent=`아빠 ${C.dad}, 엄마 ${C.mom}, 딸 ${C.baby}`;
@@ -152,21 +144,22 @@ const WD='일월화수목금토',S=$('#when'),fixed=!!E.date;
 const bd=day(C.firstBirthday),ev=fixed?day(E.date):null;
 if(ev&&E.time){const[h,m]=E.time.split(':').map(Number);ev.setHours(h,m)}
 const goal=ev||bd,kd=d=>`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일`;
-const kt=d=>`${d.getHours()<12?'오전':'오후'} ${d.getHours()%12||12}시${d.getMinutes()?` ${d.getMinutes()}분`:''}`;
+const kt=d=>`${d.getHours()===12?'낮':d.getHours()<12?'오전':'오후'} ${d.getHours()%12||12}시${d.getMinutes()?` ${d.getMinutes()}분`:''}`;
 $('h2',S).textContent=fixed?`${goal.getMonth()+1}월 ${goal.getDate()}일 ${WD[goal.getDay()]}요일${E.time?` ${kt(goal)}`:''}`:'날짜와 장소는 곧 알려 드릴게요';
-const info=$('.info',S);info.style.whiteSpace='pre-line';info.textContent=fixed?[E.place,E.address,E.note].filter(Boolean).join('\n'):`지유의 첫 생일은 ${kd(bd)}이에요.`;
+const info=$('.info',S);info.style.whiteSpace='pre-line';info.textContent=fixed?[SPOT,E.address,E.note].filter(Boolean).join('\n'):`지유의 첫 생일은 ${kd(bd)}이에요.`;
+if(fixed){$('#hero .at').textContent=`${kd(goal)}${E.time?` ${kt(goal)}`:''}\n${SPOT}`;$('#bye h2').textContent=`${goal.getMonth()+1}월 ${goal.getDate()}일, 지유랑 만나요`}
 const cnt=$('.count',S),beat=()=>{let s=Math.max(0,Math.floor((goal-Date.now())/1000));const v=[[s/86400|0,'일'],[(s%86400)/3600|0,'시간'],[(s%3600)/60|0,'분'],[s%60,'초']];
   if(!cnt.children.length)cnt.innerHTML=v.map(x=>`<div><b></b>${x[1]}</div>`).join('');$$('b',cnt).forEach((b,i)=>b.textContent=i?String(v[i][0]).padStart(2,'0'):v[i][0]);
   $('.cn',S).textContent=s?`${fixed?'지유의 돌잔치':'지유의 첫 생일'}까지 남은 시간`:'지유야, 첫 생일 축하해!'};beat();setInterval(beat,1000);
 {const y=goal.getFullYear(),m=goal.getMonth(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();let h=[...WD].map((w,i)=>`<span class="${i?'':'s'}">${w}</span>`).join('')+'<span></span>'.repeat(f);
  const same=d=>d&&d.getFullYear()===y&&d.getMonth()===m;
- for(let i=1;i<=n;i++){const c=ev&&same(ev)&&ev.getDate()===i?'d':same(bd)&&bd.getDate()===i?(ev?'e':'d'):(f+i-1)%7?'':'s';h+=`<span class="${c}">${i}</span>`}
+ for(let i=1;i<=n;i++){const c=ev&&same(ev)&&ev.getDate()===i?'d':same(bd)&&bd.getDate()===i?(ev?'e':'d'):(f+i-1)%7&&!(E.holidays||[]).some(x=>{const o=day(x);return same(o)&&o.getDate()===i})?'':'s';h+=`<span class="${c}">${i}</span>`}
  $('.cal',S).innerHTML=`<h3>${y}년 ${m+1}월</h3><div>${h}</div><p>${ev?(same(bd)&&bd.getDate()!==ev.getDate()?`빨강은 돌잔치, 노랑은 지유 생일(${bd.getDate()}일)`:'돌잔치 날'):`${bd.getDate()}일이 지유 생일이에요`}</p>`}
 if(fixed){const A=$('.acts',S),add=(t,fn)=>{const b=document.createElement(typeof fn==='string'?'a':'button');b.className='btn';b.textContent=t;if(typeof fn==='string'){b.href=fn;b.target='_blank';b.rel='noopener'}else b.onclick=fn;A.append(b)};
- const a=encodeURIComponent(E.address||E.place);
+ const a=encodeURIComponent(E.place||E.address);
  if(a){add('카카오맵',`https://map.kakao.com/link/search/${a}`);add('네이버 지도',`https://map.naver.com/p/search/${a}`);if(E.address)add('주소 복사',()=>navigator.clipboard.writeText(E.address).then(()=>toast('주소를 복사했어요'),()=>toast('복사하지 못했어요')))}
  add('달력에 넣기',()=>{const p=n=>String(n).padStart(2,'0'),u=d=>d.toISOString().replace(/[-:]|\.\d+/g,''),ld=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,esc=s=>s.replace(/[\\;,]/g,'\\$&');
   const e2=E.time?new Date(+goal+E.hours*36e5):new Date(goal.getFullYear(),goal.getMonth(),goal.getDate()+1);
-  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//jiyu//first birthday//KO','BEGIN:VEVENT','UID:jiyu-first-birthday',`DTSTAMP:${u(new Date())}`,E.time?`DTSTART:${u(goal)}`:`DTSTART;VALUE=DATE:${ld(goal)}`,E.time?`DTEND:${u(e2)}`:`DTEND;VALUE=DATE:${ld(e2)}`,'SUMMARY:지유 돌잔치',`LOCATION:${esc([E.place,E.address].filter(Boolean).join(' '))}`,`URL:${url}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//jiyu//first birthday//KO','BEGIN:VEVENT','UID:jiyu-first-birthday',`DTSTAMP:${u(new Date())}`,E.time?`DTSTART:${u(goal)}`:`DTSTART;VALUE=DATE:${ld(goal)}`,E.time?`DTEND:${u(e2)}`:`DTEND;VALUE=DATE:${ld(e2)}`,'SUMMARY:지유 돌잔치',`LOCATION:${esc([SPOT,E.address].filter(Boolean).join(', '))}`,`URL:${location.href.split('#')[0]}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));l.download='jiyu-first-birthday.ics';l.click()})}
 }

@@ -39,6 +39,7 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:man
 #hero .top{position:absolute;inset:max(20px,env(safe-area-inset-top)) 0 auto;text-align:center;font-size:16px}
 #hero .bot{position:absolute;inset:auto 20px calc(3.4svh + env(safe-area-inset-bottom));text-align:center}
 #hero .bot p:first-child{font:400 clamp(25px,7vw,40px)/1.2 "Bagel Fat One",sans-serif}
+#hero .at{white-space:pre-line;line-height:1.5;margin-top:4px}#hero .at:empty{display:none}
 .down{display:block;width:22px;height:22px;margin:8px auto 0;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) scale(.7);animation:dn 1.5s infinite}
 @keyframes dn{50%{translate:0 7px}}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
@@ -90,9 +91,8 @@ button,a.btn{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:man
 .items svg{display:block;width:58px;height:58px;margin:0 auto 6px}
 .items button[aria-pressed=true]{background:#ffd84a;transform:translateY(-6px)}
 .fly{position:fixed;z-index:30;width:58px;height:58px;pointer-events:none}
-#fate{min-height:8.2em;margin-top:26px}
+#fate{min-height:6em;margin-top:26px}
 #fate b{display:block;font:400 clamp(25px,6.8vw,38px)/1.35 "Bagel Fat One",sans-serif;color:#ffd84a}
-#fate .btn{background:#fff;color:var(--ink);margin-top:16px}
 
 /* 흑백 */
 #family{background:#fff;text-align:center;padding-bottom:0}
@@ -132,7 +132,6 @@ dialog svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;s
 
 /* 끝 */
 #bye{background:var(--jade);text-align:center;padding-bottom:0;overflow:clip}
-#bye .btn{margin-top:24px}
 #bye img{width:min(88vw,440px);margin:34px auto -7%}
 
 #music{position:fixed;right:10px;top:max(12px,env(safe-area-inset-top));z-index:21;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0;box-shadow:0 3px 0 rgba(35,24,21,.2)}
