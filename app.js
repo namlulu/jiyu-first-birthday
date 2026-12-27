@@ -91,7 +91,7 @@ const ask=()=>{if(!q){q=true;requestAnimationFrame(paint)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);paint();
 
 /* ── 옷장 ── */
-const L=[['hanbok','백일에 입은 분홍 한복','#efc3dc','분홍 한복 치마에 검은 모자를 쓰고 찡긋 웃는 지유'],['bunny','귀가 아주 긴 토끼 모자','#d8cfc6','토끼 인형 사이에서 긴 토끼 귀 모자를 쓴 지유'],['tree','트리 앞 빨간 무늬 옷','#a9c9b4','커다란 크리스마스트리 앞에서 웃는 지유']];
+const L=[['hanbok','백일에 입은 분홍 한복','#efc3dc','분홍 한복 치마에 검은 모자를 쓰고 찡긋 웃는 지유'],['bunny','귀가 아주 긴 토끼 모자','#d8cfc6','토끼 인형 사이에서 긴 토끼 귀 모자를 쓴 지유'],['tree','분홍 무늬 옷','#a9c9b4','커다란 크리스마스트리 앞에서 웃는 지유']];
 const rail=$('.rail');
 L.forEach(l=>{const d=document.createElement('div');d.className='look';d.innerHTML=`<b>${l[1]}</b><div class="arch"><img src="img/closet-${l[0]}.webp" alt="${l[3]}" loading="lazy" draggable="false"></div>`;d.dataset.c=l[2];rail.append(d)});
 const dress=()=>{const m=rail.getBoundingClientRect(),c=m.left+m.width/2;let best,bd=1e9;$$('.look').forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);if(d<bd){bd=d;best=l}});$$('.look').forEach(l=>l.classList.toggle('on',l===best));$('#closet').style.background=rail.scrollWidth>rail.clientWidth+4?best.dataset.c:L[0][2]};
